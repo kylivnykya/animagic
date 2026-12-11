@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a9eaff">
+<title>ANIMAGIC — Світ цифрових мультфільмів</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24345b;--blue:#22c9f2;--deep:#4775e8;--lav:#a16bea;--pink:#ff78c8;--yellow:#ffcf45;--paper:#f5fbff;--muted:#596b8a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:linear-gradient(135deg,#fff3fb 0%,#edfbff 48%,#fff5d7 100%);color:var(--ink);font-family:Nunito,Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(1240px,96%);display:flex;align-items:center;justify-content:space-between;padding:9px 16px;background:#ffffffdf;backdrop-filter:blur(16px);border:1px solid #fff;border-radius:22px;box-shadow:0 10px 35px #315d8c20}
+.brand{font:700 25px Fredoka,sans-serif;color:#367fca;letter-spacing:.5px;white-space:nowrap}.brand span{color:#e77cba}.navlinks{display:flex;gap:2px;align-items:center}.navlinks a{font-size:12px;font-weight:900;padding:9px 10px;border-radius:13px;transition:.2s}.navlinks a:hover,.navlinks a.active{background:#e5f7ff;color:#267eb4}.menu-btn{display:none;border:0;background:#e8f7ff;border-radius:12px;padding:7px 12px;font-size:22px;color:var(--ink)}
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 4% 55px;overflow:hidden;background:#9be5ff}
+.hero-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(1.05)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#173b6510 35%,#153d655f 100%)}
+.hero-bottom{position:relative;z-index:2;width:min(1180px,100%);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:white}
+.hero-title{max-width:720px;text-shadow:0 3px 18px #163c6a75}.hero-title .eyebrow{display:inline-block;background:#ffffffdf;color:#3e78ad;border-radius:30px;padding:8px 14px;font-size:12px;font-weight:900;letter-spacing:1.2px;text-shadow:none}
+.hero-title h1{font:700 clamp(52px,8vw,100px)/.9 Fredoka;margin:17px 0 12px;letter-spacing:1px}.hero-topic{max-width:680px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#ffffffdf;color:#38577e;text-shadow:none;font-size:clamp(14px,1.8vw,18px);font-weight:1000;line-height:1.45;box-shadow:0 6px 20px #163c6a22}.hero-title p{font-size:clamp(16px,2vw,20px);line-height:1.65;font-weight:800;max-width:660px;margin:0 0 20px}
+.author{display:inline-flex;gap:16px;flex-wrap:wrap;background:#ffffffdf;color:#38577e;border-radius:14px;padding:10px 15px;font-size:13px;font-weight:900;text-shadow:none}
+.cta{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:15px;background:#ffdc76;color:#4d5274;font-weight:1000;box-shadow:0 6px 0 #d9ad54;transition:.2s;margin-top:18px}.cta:hover{transform:translateY(-3px);box-shadow:0 9px 0 #d9ad54}
+.guide-intro{width:205px;flex:none;background:#fff;border-radius:24px;padding:11px 13px 13px;color:#4d6286;box-shadow:0 14px 40px #173c6644;transform:rotate(2deg);animation:float 5s ease-in-out infinite}
+.guide-intro img{width:100%;height:125px;object-fit:cover;object-position:center 48%;border-radius:16px}.guide-intro b{display:block;font:600 19px Fredoka;color:#e17ab6;margin:9px 0 2px}.guide-intro span{font-size:12px;line-height:1.45;font-weight:800}
+@keyframes float{50%{transform:translateY(-9px) rotate(-1deg)}}
+.section{padding:82px 5%;position:relative}.inner{width:min(1140px,100%);margin:auto}.section-head{text-align:center;margin:0 auto 38px;max-width:790px}.kicker{font-size:12px;font-weight:1000;letter-spacing:2px;text-transform:uppercase;color:#4a9bc7}.section h2{font:600 clamp(34px,5vw,52px)/1.05 Fredoka;margin:9px 0 12px;color:#344f83}.section-head p{font-size:16px;line-height:1.75;color:var(--muted);font-weight:700;margin:0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.intro-grid>img{height:360px;width:100%;object-fit:cover;border-radius:28px;box-shadow:0 14px 38px #4c78a322}.intro-copy h3{font:600 28px Fredoka;color:#4b79bb;margin:0 0 12px}.intro-copy p{line-height:1.85;color:#65748e;font-weight:700;margin:0 0 13px}.fact-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.fact{background:#e8f7ff;border-radius:13px;padding:10px 14px;font-size:13px;font-weight:900;color:#4778ac}
+.types{background:linear-gradient(180deg,#c8f3ff,#ead5ff 55%,#ffe0f0)}.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.type-card{background:white;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #466e9a16;transition:.28s}.type-card:hover{transform:translateY(-7px) rotate(-.3deg);box-shadow:0 18px 35px #466e9a25}.type-card img{width:100%;height:245px;object-fit:cover}.type-body{padding:21px 23px 24px}.type-body h3{font:600 25px Fredoka;color:#4776b6;margin:0 0 8px}.type-body p{margin:0;color:#66758d;line-height:1.75;font-weight:700}.tag{display:inline-block;margin-top:13px;padding:6px 10px;border-radius:20px;background:#fff1f8;color:#bb5795;font-size:11px;font-weight:1000;letter-spacing:.6px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.step{background:white;border:1px solid #e8f0fa;border-radius:20px;padding:12px;box-shadow:0 8px 24px #4a709018;transition:.25s}.step:hover{transform:translateY(-5px)}.step img{width:100%;height:150px;object-fit:cover;border-radius:14px}.step .num{font:600 22px Fredoka;color:#e78abd;margin:14px 0 4px}.step h3{font:600 20px Fredoka;margin:0 0 7px;color:#3e6096}.step p{font-size:13px;line-height:1.65;color:#6b7890;font-weight:700;margin:0}
+.pipeline{background:linear-gradient(135deg,#9deaff,#d2baff 55%,#ffbfdf)}.pipeline-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.phase{background:#fff;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 8px 24px #466e9a14}.phase .emoji{font-size:29px}.phase b{display:block;font:600 18px Fredoka;color:#4776b6;margin:8px 0 5px}.phase p{font-size:12px;line-height:1.55;color:#6b7890;font-weight:700;margin:0}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tool{display:flex;gap:15px;align-items:flex-start;background:#ffffffd9;border-radius:18px;padding:18px;box-shadow:0 8px 25px #486e9815}.tool img{width:90px;height:90px;object-fit:cover;border-radius:14px;flex:none}.tool h3{font:600 19px Fredoka;margin:2px 0 5px;color:#4776b6}.tool p{font-size:13px;line-height:1.6;color:#6c7890;font-weight:700;margin:0}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.tech-grid img{height:330px;width:100%;object-fit:cover;border-radius:25px}.tech-copy{background:#fff;border-radius:24px;padding:25px;box-shadow:0 10px 30px #466e9a12}.tech-copy h3{font:600 25px Fredoka;color:#4776b6;margin:0 0 10px}.tech-copy p{line-height:1.8;color:#65748e;font-weight:700;margin:0 0 12px}.tech-copy ul{padding-left:20px;color:#65748e;line-height:1.8;font-weight:800}
+.gallery{background:#fff8fc}.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:190px 190px;gap:15px}.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:20px;box-shadow:0 10px 25px #315d8c1a;transition:.25s}.gallery-grid img:hover{transform:scale(1.025)}.gallery-grid img:first-child{grid-row:span 2}
+.uses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.use{background:white;border-radius:20px;padding:23px;border:1px solid #f1e8f4}.use .symbol{font:600 28px Fredoka;color:#e17eb7}.use h3{font:600 21px Fredoka;margin:8px 0;color:#4d6fa7}.use p{font-size:14px;line-height:1.75;color:#6d7890;font-weight:700;margin:0}
+.quiz{background:linear-gradient(135deg,#c9f1ff,#f4eaff);border-radius:28px;padding:28px;max-width:760px;margin:auto;text-align:center}.quiz h3{font:600 27px Fredoka;margin:0 0 10px;color:#3d639d}.quiz p{font-weight:800;color:#64738d}.answers{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.answers button{border:0;background:white;color:#466b9f;padding:11px 16px;border-radius:14px;font:800 14px Nunito;cursor:pointer;transition:.2s}.answers button:hover{background:#ffdf80;transform:translateY(-2px)}#quiz-result{font-weight:1000;min-height:25px;margin-top:13px;color:#4776b6}
+
+.explore{background:linear-gradient(135deg,#8fe6ff,#d6c1ff 55%,#ffbddd)}.magic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.magic-card{border:0;text-align:left;background:#fff;border-radius:22px;padding:22px;box-shadow:0 10px 28px #466e9a18;cursor:pointer;transition:.25s;color:var(--ink);font-family:inherit}.magic-card:hover,.magic-card:focus-visible{transform:translateY(-6px);outline:3px solid #bcecff}.magic-icon{display:block;font-size:34px;margin-bottom:12px}.magic-card b{display:block;font:600 22px Fredoka;color:#4776b6}.magic-card small{display:block;margin-top:7px;color:#71809a;font-weight:800}.magic-info{max-width:800px;margin:20px auto 0;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 8px 25px #466e9a12;min-height:105px}.magic-info b{font:600 21px Fredoka;color:#df7eb7}.magic-info p{margin:7px 0 0;color:#65748e;font-weight:700;line-height:1.7}.bunny-float{width:78px;height:78px}.bunny-float img{object-fit:cover;object-position:center 38%}
+@media(max-width:700px){.magic-grid{grid-template-columns:1fr}.magic-card{padding:17px}.bunny-float{width:65px;height:65px}}
+
+
+.sources{background:linear-gradient(135deg,#dff8ff 0%,#f2eaff 55%,#fff0f8 100%)}
+.sources-box{max-width:900px;margin:auto;background:#ffffffdf;border:1px solid #fff;border-radius:24px;padding:24px 28px;box-shadow:0 12px 32px #466e9a18}
+.sources-list{margin:0;padding-left:22px;display:grid;gap:12px;color:#526b91;font-weight:800;line-height:1.6}
+.sources-list a{color:#397fbd;text-decoration:underline;text-decoration-color:#9bdcf5;text-underline-offset:3px;overflow-wrap:anywhere}
+.sources-list a:hover{color:#d66ca9}
+.sources-note{margin:18px 0 0;color:#7a87a0;font-size:12px;font-weight:800}
+@media(max-width:600px){.sources-box{padding:19px}.sources-list{font-size:14px}}
+
+footer{padding:35px 5%;text-align:center;background:#dff5ff;color:#55718f;font-weight:800}footer b{font:600 25px Fredoka;color:#477db7}
+.bunny-float{position:fixed;z-index:35;right:17px;bottom:18px;width:83px;height:83px;border:4px solid white;border-radius:50%;overflow:hidden;box-shadow:0 8px 25px #345d8d35;animation:float 4.5s ease-in-out infinite;cursor:pointer;background:white}.bunny-float img{width:100%;height:100%;object-fit:cover;object-position:center 45%}.bunny-tip{position:fixed;z-index:34;right:105px;bottom:35px;max-width:220px;background:white;border-radius:16px 16px 4px 16px;padding:11px 14px;box-shadow:0 8px 25px #345d8d25;font-size:12px;line-height:1.5;font-weight:900;color:#55718f;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}.bunny-tip.show{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;border-radius:18px;padding:12px;box-shadow:0 12px 30px #315d8c25;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{text-align:center}.menu-btn{display:block}.hero-bottom{align-items:flex-end}.guide-intro{width:165px}.guide-intro img{height:100px}.process-grid{grid-template-columns:repeat(2,1fr)}.tools-grid{grid-template-columns:repeat(2,1fr)}.pipeline-row{grid-template-columns:repeat(3,1fr)}.tech-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery-grid img:first-child{grid-row:auto;grid-column:span 2}.uses-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.nav{top:7px;padding:8px 12px}.brand{font-size:22px}.hero{min-height:92vh;padding:0 5% 28px}.hero-cover{object-position:center}.hero-bottom{display:block}.hero-title h1{font-size:62px}.hero-title p{font-size:15px;max-width:100%}.hero-topic{font-size:13px;padding:8px 11px}.guide-intro{width:142px;margin:18px 0 0 auto;padding:8px;display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:center}.guide-intro img{height:62px}.guide-intro b{font-size:16px;margin:0}.guide-intro span{font-size:10px}.section{padding:62px 5%}.intro-grid{grid-template-columns:1fr}.intro-grid>img{height:250px}.type-grid,.tools-grid,.uses-grid{grid-template-columns:1fr}.type-card img{height:210px}.process-grid{gap:12px}.step{padding:9px}.step img{height:115px}.step h3{font-size:17px}.step p{font-size:12px}.pipeline-row{grid-template-columns:1fr 1fr}.gallery-grid{grid-template-rows:135px 135px 135px;gap:10px}.tool img{width:76px;height:76px}.bunny-float{width:67px;height:67px;right:10px;bottom:10px}.bunny-tip{right:83px;bottom:24px;max-width:180px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Оновлена композиція першого екрана: фото окремо, назва й тема нижче. */
+.hero-image-only{height:min(66vh,560px);min-height:390px;padding:76px 4% 48px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#83eaff 0%,#b8caff 48%,#f4c8ed 100%)}
+.hero-image-only:after{display:none}
+.hero-image-only .hero-cover{position:relative;inset:auto;display:block;width:min(1080px,92vw);height:min(48vh,420px);min-height:260px;object-fit:contain;object-position:center;filter:saturate(1.12) brightness(1.03);border-radius:26px;box-shadow:0 18px 48px #315d8c35}
+.hero-scroll{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:30px;background:#ffffffed;color:#3e6096;font-weight:1000;box-shadow:0 8px 25px #234d7928;white-space:nowrap;animation:float 3s ease-in-out infinite}
+.hero-scroll span{padding-left:8px;color:#e17eb7}
+.welcome{background:linear-gradient(115deg,#fff0fa 0%,#effaff 52%,#fff1c9 100%);padding:68px 5% 76px;background:linear-gradient(125deg,#c9f3ff 0%,#e8dcff 48%,#ffd9f0 100%);}
+.welcome-inner{width:min(1140px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:38px;align-items:center}
+.welcome-copy h1{font:700 clamp(54px,8vw,88px)/.95 Fredoka;margin:13px 0 15px;color:#7862ce;letter-spacing:1px}
+.welcome-copy .eyebrow{display:inline-block;background:#fff;color:#5a8bc4;border-radius:30px;padding:8px 14px;font-size:12px;font-weight:1000;letter-spacing:1.2px}
+.welcome-topic{max-width:680px;margin:0 0 13px;color:#384f80;font-size:clamp(18px,2.3vw,24px);font-weight:1000;line-height:1.42}
+.welcome-desc{max-width:650px;color:#66758f;font-weight:700;line-height:1.75;margin:0 0 17px}
+.welcome .author{background:#fff;color:#38577e}
+.welcome .cta{margin-top:20px}
+.guide-intro{width:100%;display:flex;align-items:center;gap:15px;padding:14px;background:#fff;border-radius:25px;box-shadow:0 15px 40px #735bb522;transform:none;animation:float 5s ease-in-out infinite}
+.guide-intro img{width:122px;height:122px;flex:none;object-fit:cover;object-position:center 42%;border-radius:20px;background:#d52add}
+.guide-intro b{display:block;font:600 20px Fredoka;color:#dc75b3;margin:0 0 7px}
+.guide-intro span{display:block;color:#63748e;font-size:13px;line-height:1.55;font-weight:800}
+.magic-grid{align-items:stretch}
+.magic-card{padding:13px 13px 19px;overflow:hidden}
+.magic-picture{display:block;height:190px;margin:-13px -13px 15px;overflow:hidden;border-radius:20px 20px 13px 13px;background:#e8f6ff}
+.magic-picture img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s;animation:pictureDrift 6s ease-in-out infinite alternate}
+.magic-card:nth-child(2) .magic-picture img{animation-delay:-2s}
+.magic-card:nth-child(3) .magic-picture img{animation-delay:-4s}
+.magic-card:hover .magic-picture img,.magic-card:focus-visible .magic-picture img{transform:scale(1.09);filter:saturate(1.2)}
+.magic-card b{padding:0 7px}
+.magic-card small{padding:0 7px;line-height:1.5}
+@keyframes pictureDrift{from{transform:scale(1.01) translateY(0)}to{transform:scale(1.06) translateY(-4px)}}
+@media(max-width:900px){.welcome-inner{grid-template-columns:1fr;gap:25px}.guide-intro{max-width:480px;margin:0 auto}.hero-image-only{height:58vh;min-height:340px}.hero-image-only .hero-cover{height:min(42vh,360px)}}
+@media(max-width:580px){.hero-image-only{height:52vh;min-height:300px;padding:62px 4% 42px}.hero-image-only .hero-cover{width:94vw;height:34vh;min-height:190px;border-radius:18px}.hero-scroll{bottom:12px;font-size:12px;padding:8px 13px}.welcome{background:linear-gradient(115deg,#fff0fa 0%,#effaff 52%,#fff1c9 100%);padding:46px 6% 52px}.welcome-copy h1{font-size:58px}.welcome-topic{font-size:18px}.welcome-desc{font-size:14px}.guide-intro{gap:11px;padding:10px;border-radius:20px}.guide-intro img{width:100px;height:100px}.guide-intro b{font-size:17px}.guide-intro span{font-size:11px}.magic-grid{grid-template-columns:1fr}.magic-picture{height:205px}}
+
+
+.sound-section{background:linear-gradient(135deg,#bcefff 0%,#ffd9f0 52%,#fff0b8 100%)}
+.sound-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.sound-card{background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);border:1px solid #dceeff;border-radius:22px;padding:24px;box-shadow:0 10px 28px #466e9a18;transition:.25s}
+.sound-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px #466e9a28}
+.sound-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#c8f2ff,#ffe0f2);font-size:27px;margin-bottom:12px}
+.sound-card h3{font:600 23px Fredoka;color:#4776b6;margin:0 0 8px}
+.sound-card p,.sound-note p{font-size:14px;line-height:1.75;color:#61738f;font-weight:700;margin:0}
+.sound-note{margin-top:20px;padding:21px 24px;border-radius:20px;background:linear-gradient(100deg,#fff0b9,#ffe4f4);box-shadow:0 8px 22px #466e9a12}
+.sound-note b{font:600 20px Fredoka;color:#a75c9a;display:block;margin-bottom:6px}
+@media(max-width:700px){.sound-grid{grid-template-columns:1fr}}
+
+
+.showcase-window{padding:76px 5%;background:linear-gradient(120deg,#8fe7ff 0%,#c9b8ff 48%,#ffbfe2 100%);position:relative;overflow:hidden}
+.showcase-inner{width:min(1140px,100%);margin:auto;display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:center;background:#ffffffd9;border:1px solid #fff;border-radius:34px;padding:clamp(22px,4vw,46px);box-shadow:0 20px 55px #4c65a52a;backdrop-filter:blur(8px)}
+.showcase-copy .eyebrow{display:inline-block;background:#e8e1ff;color:#7655c8;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:1000;letter-spacing:1px}
+.showcase-copy h2{font:700 clamp(36px,5vw,56px)/1.02 Fredoka;color:#6557c8;margin:15px 0 14px}
+.showcase-copy p{color:#5d6e8d;font-weight:700;line-height:1.8;margin:0 0 12px}
+.showcase-pictures{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.showcase-picture{margin:0;position:relative;background:#fff;padding:9px;border-radius:22px;box-shadow:0 12px 28px #4e65a526;transition:.3s;overflow:hidden}
+.showcase-picture:hover{transform:translateY(-7px) rotate(1deg)}
+.showcase-picture img{width:100%;height:175px;object-fit:cover;border-radius:15px}
+.showcase-picture figcaption{text-align:center;color:#6b60b8;font:600 17px Fredoka;padding:8px 3px 3px}
+.picture-one{transform:rotate(-3deg)}.picture-two{transform:rotate(3deg);margin-top:35px}.picture-three{grid-column:1 / -1;width:64%;justify-self:center;transform:rotate(-1deg);margin-top:-3px}.picture-three img{height:150px;object-position:center 42%}
+@media(max-width:850px){.showcase-inner{grid-template-columns:1fr;gap:24px}.showcase-pictures{max-width:560px;margin:auto;width:100%}}
+@media(max-width:580px){.showcase-window{padding:45px 5%}.showcase-inner{padding:18px;border-radius:25px}.showcase-picture img{height:130px}.picture-three img{height:115px}.showcase-copy h2{font-size:39px}}
+
+
+.extra-window{padding:76px 5%;background:linear-gradient(125deg,#8fe9ff 0%,#bdb4ff 48%,#ffbddd 100%);position:relative;overflow:hidden}
+.extra-window-inner{width:min(1140px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;background:#fffefaed;border:2px solid #ffffff;border-radius:34px;padding:clamp(22px,4vw,44px);box-shadow:0 20px 55px #4c65a538}
+.extra-kicker{display:inline-block;padding:8px 13px;border-radius:30px;background:#ffe1f2;color:#b34f91;font-size:11px;font-weight:1000;letter-spacing:1px}
+.extra-window-text h2{font:700 clamp(34px,4.6vw,53px)/1.04 Fredoka;color:#6557c8;margin:15px 0}
+.extra-window-text p{color:#536987;font-weight:750;line-height:1.8;margin:0 0 12px}
+.extra-link{display:inline-flex;gap:10px;align-items:center;margin-top:8px;padding:12px 17px;border-radius:14px;background:linear-gradient(100deg,#ffe27c,#ffc5e6);color:#654c86;font-weight:1000;box-shadow:0 5px 0 #e7a9c8;transition:.2s}.extra-link:hover{transform:translateY(-3px)}
+.extra-window-art{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}
+.extra-window-art figure{margin:0;padding:9px;background:#fff;border-radius:22px;box-shadow:0 12px 28px #4e65a52a;transform:rotate(-2deg);transition:.25s}
+.extra-window-art figure:nth-child(2){transform:rotate(2deg);margin-top:38px}
+.extra-window-art figure:hover{transform:translateY(-7px) rotate(0)}
+.extra-window-art img{width:100%;height:220px;object-fit:cover;border-radius:15px}
+.extra-window-art figcaption{text-align:center;color:#6b60b8;font:600 16px Fredoka;padding:9px 3px 3px}
+@media(max-width:850px){.extra-window-inner{grid-template-columns:1fr}.extra-window-art{max-width:560px;margin:auto;width:100%}}
+@media(max-width:580px){.extra-window{padding:45px 5%}.extra-window-inner{padding:18px;border-radius:25px}.extra-window-art img{height:150px}.extra-window-text h2{font-size:38px}}
+
+</style></head>
+<body>
+<nav class="nav"><a class="brand" href="#home">ANI<span>MAGIC</span></a><button class="menu-btn" aria-label="Відкрити меню" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+<div class="navlinks"><a href="#about">Про анімацію</a><a href="#magic">Інтерактив</a><a href="#types">Види</a><a href="#process">Створення</a><a href="#pipeline">Етапи</a><a href="#tools">Інструменти</a><a href="#technology">Технології</a><a href="#sound">Звук</a><a href="#gallery">Галерея</a><a href="#uses">Застосування</a></div></nav>
+
+<header class="hero hero-image-only" id="home" aria-label="Обкладинка ANIMAGIC">
+<img class="hero-cover" src="{{ url_for('static', filename='images/user-cinematic.webp') }}" alt="Яскравий казковий цифровий світ із мультяшними персонажами">
+<a class="hero-scroll" href="#welcome">Почати подорож <span>↓</span></a>
+</header>
+<section class="welcome" id="welcome"><div class="welcome-inner">
+<div class="welcome-copy"><span class="eyebrow">ЦИФРОВА ТВОРЧІСТЬ · 2D · 3D · CGI</span><h1>ANIMAGIC</h1>
+<p class="welcome-topic">Розробка цифрових мультфільмів із використанням сучасних комп’ютерних технологій</p>
+<p class="welcome-desc">Зазирни за лаштунки мультфільмів: дізнайся, як народжуються персонажі, оживають цілі світи та працюють сучасні технології анімації.</p>
+<div class="author"><span><b>Автор:</b> Керівник: Яна</span><span><b>Група:</b> 1КН-26Б</span></div>
+<a class="cta" href="#about">Дослідити світ анімації <span>✦</span></a></div>
+<aside class="guide-intro"><img src="{{ url_for('static', filename='images/bonnie-and-chick-crop.jpg') }}" alt="Боні — білий зайчик, і Пік — жовте курчатко"><div><b>Привіт! Я — Боні 🐰</b><span>А це мій маленький помічник Пік 🐥. Ми будемо твоїми помічниками у світі анімації та ділитимемося цікавими підказками!</span></div></aside>
+</div></section>
+<section class="showcase-window" id="world-window">
+  <div class="showcase-inner">
+    <div class="showcase-copy">
+      <span class="eyebrow">МАЛЕНЬКИЙ ВСЕСВІТ ВЕЛИКИХ ІДЕЙ</span>
+      <h2>Тут оживає фантазія!</h2>
+      <p>Цифровий мультфільм починається з уяви, але народжується завдяки творчості та технологіям. Художники створюють героїв і декорації, а комп’ютерні інструменти допомагають перетворити їх на цілі історії.</p>
+      <p>Поглянь на різні настрої анімаційного світу: казкових персонажів, чарівні нічні локації та милі герої — кожен елемент може стати частиною майбутнього мультфільму.</p>
+      <a class="cta" href="#magic">Відкрити магію <span>✦</span></a>
+    </div>
+    <div class="showcase-pictures">
+      <figure class="showcase-picture picture-one"><img src="{{ url_for('static', filename='images/fox.png') }}" alt="Милий мультяшний лис у казковій рамці"><figcaption>Персонажі</figcaption></figure>
+      <figure class="showcase-picture picture-two"><img src="{{ url_for('static', filename='images/moon.png') }}" alt="Нічне цифрове небо з місяцем"><figcaption>Атмосфера</figcaption></figure>
+      <figure class="showcase-picture picture-three"><img src="{{ url_for('static', filename='images/bunny.png') }}" alt="Мультяшний зайчик і маленький курчатко"><figcaption>Історії</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="extra-window" id="animation-studio">
+  <div class="extra-window-inner">
+    <div class="extra-window-text">
+      <span class="extra-kicker">ТВОРЧА МАЙСТЕРНЯ ANIMAGIC</span>
+      <h2>Від ідеї — до власного мультсвіту</h2>
+      <p>Кожна анімаційна історія починається з задуму. Спочатку художники шукають образи та створюють ескізи, потім моделюють персонажів і середовище, налаштовують рух, світло та звук.</p>
+      <p>Сучасні програми допомагають поєднати всі ці елементи в одну сцену. Саме так окремі малюнки, моделі й ефекти перетворюються на цілісний мультфільм.</p>
+      <a class="extra-link" href="#process">Подивитися етапи створення <span>→</span></a>
+    </div>
+    <div class="extra-window-art">
+      <figure><img src="{{ url_for('static', filename='images/character.webp') }}" alt="Створення цифрового персонажа на екрані"><figcaption>Створення персонажа</figcaption></figure>
+      <figure><img src="{{ url_for('static', filename='images/forest-scene.webp') }}" alt="Казкова лісова сцена для мультфільму"><figcaption>Побудова локації</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="about"><div class="inner intro-grid reveal">
+<img src="{{ url_for('static', filename='images/user-cloud.webp') }}" alt="Фантастична хмарна локація з мультяшними героями">
+<div class="intro-copy"><span class="kicker">Технології + мистецтво</span><h3>Як зображення починає рухатися?</h3>
+<p>Цифрова анімація — це створення рухомих зображень за допомогою комп’ютерних технологій. Вона поєднує малювання, дизайн, роботу з об’єктами, звуком і програмним забезпеченням.</p>
+<p>Аніматори створюють персонажів і середовище, продумують рухи та емоції, налаштовують світло, а потім об’єднують окремі кадри в цілісну сцену. Саме тому мультфільм — це результат роботи не лише художників, а й технічних фахівців.</p>
+<div class="fact-row"><span class="fact">Персонажі</span><span class="fact">Рух і міміка</span><span class="fact">Цифрові світи</span></div></div></div></section>
+
+<section class="section explore" id="magic"><div class="inner"><div class="section-head reveal"><span class="kicker">Зазирни ближче</span><h2>Як мультфільм оживає?</h2><p>Натисни на зображення — Боні та Пік відкриють коротку підказку про рух персонажів, міміку й створення цифрових світів.</p></div>
+<div class="magic-grid">
+<button class="magic-card reveal" onclick="showMagic('motion')"><span class="magic-picture"><img src="{{ url_for('static', filename='images/user-character.webp') }}" alt="Мультяшний персонаж у цифровому світі"></span><b>Персонажі рухаються</b><small>Натисни, щоб побачити підказку про рух ✨</small></button>
+<button class="magic-card reveal" onclick="showMagic('face')"><span class="magic-picture"><img src="{{ url_for('static', filename='images/character-magic.webp') }}" alt="Виразний мультяшний персонаж крупним планом"></span><b>Рухи та міміка</b><small>Натисни, щоб дізнатися про емоції 😊</small></button>
+<button class="magic-card reveal" onclick="showMagic('world')"><span class="magic-picture"><img src="{{ url_for('static', filename='images/user-cloud.webp') }}" alt="Казкове цифрове середовище"></span><b>Цифрові світи</b><small>Натисни, щоб дослідити створення локацій 🌈</small></button>
+</div><div class="magic-info" id="magic-info" aria-live="polite"><b>Підказка від Боні та Піка</b><p>Обери одну з карток — і ми відкриємо цікаве пояснення!</p></div></div></section>
+
+<section class="section types" id="types"><div class="inner"><div class="section-head reveal"><span class="kicker">Основні технології</span><h2>Якою буває анімація?</h2><p>Кожна техніка має власний спосіб створення руху. У сучасних проєктах їх можуть поєднувати, щоб отримати потрібний стиль і враження.</p></div>
+<div class="type-grid">
+<article class="type-card reveal"><img src="{{ url_for('static', filename='images/user-cinematic.webp') }}" alt="Кінематографічна сцена цифрової анімації"><div class="type-body"><h3>3D-анімація</h3><p>Персонажів і предмети створюють у тривимірному просторі. Моделі мають об’єм, текстури й матеріали, а рух задають за допомогою спеціальних систем. Така техніка дає змогу показувати сцену з різних ракурсів.</p><span class="tag">ОБ’ЄМНІ МОДЕЛІ</span></div></article>
+<article class="type-card reveal"><img src="{{ url_for('static', filename='images/drawing.webp') }}" alt="Мальовані персонажі та ескізи"><div class="type-body"><h3>2D-анімація</h3><p>Рух формується з послідовності плоских малюнків або цифрових шарів. Художники створюють ключові пози, проміжні кадри й фони. Такий підхід дозволяє зберігати виразний мальований стиль.</p><span class="tag">МАЛЮНОК І КАДР</span></div></article>
+<article class="type-card reveal"><img src="{{ url_for('static', filename='images/user-stopmotion.webp') }}" alt="Постановочна сцена для покадрової анімації"><div class="type-body"><h3>Stop Motion</h3><p>Для кожного кадру реальні предмети або ляльки трохи змінюють положення та фотографують. Коли фотографії швидко відтворюються послідовно, виникає ілюзія руху.</p><span class="tag">ПОКАДРОВА ЗЙОМКА</span></div></article>
+<article class="type-card reveal"><img src="{{ url_for('static', filename='images/user-fantasy.webp') }}" alt="Фантастична цифрова локація та ефекти"><div class="type-body"><h3>CGI та візуальні ефекти</h3><p>Комп’ютерна графіка допомагає створювати фантастичні локації, незвичайні явища, цифрових персонажів і поєднувати їх із відеозйомкою.</p><span class="tag">ЦИФРОВІ СВІТИ</span></div></article>
+</div></div></section>
+
+<section class="section" id="process"><div class="inner"><div class="section-head reveal"><span class="kicker">Від задуму до готового фільму</span><h2>Як створюють мультфільм?</h2><p>Виробництво анімації — це командна робота. Кожен етап готує основу для наступного, а всі деталі поступово складаються в одну історію.</p></div>
+<div class="process-grid">
+<article class="step reveal"><img src="{{ url_for('static', filename='images/storyboard.webp') }}" alt="Розкадрування майбутнього мультфільму"><div class="num">01</div><h3>Ідея та сценарій</h3><p>Обирають тему, визначають головних героїв і події. Пишуть сценарій та створюють розкадрування — план сцен у вигляді малюнків.</p></article>
+<article class="step reveal"><img src="{{ url_for('static', filename='images/story-scene.webp') }}" alt="Створення цифрової ілюстрації"><div class="num">02</div><h3>Дизайн і підготовка</h3><p>Продумують зовнішність персонажів, кольори, фони та локації. Для 3D-проєкту створюють моделі й готують їх до руху.</p></article>
+<article class="step reveal"><img src="{{ url_for('static', filename='images/fantasy-film.webp') }}" alt="Тривимірне моделювання"><div class="num">03</div><h3>Анімація сцен</h3><p>Налаштовують рухи, міміку, жести й взаємодію з предметами. Перевіряють, чи зрозуміло передається дія та характер героя.</p></article>
+<article class="step reveal"><img src="{{ url_for('static', filename='images/compositing.webp') }}" alt="Композиція та фінальна обробка"><div class="num">04</div><h3>Звук і фіналізація</h3><p>Додають освітлення, ефекти, музику та голоси. Монтують сцени, перевіряють результат і експортують готовий мультфільм.</p></article>
+</div></div></section>
+
+<section class="section pipeline" id="pipeline"><div class="inner"><div class="section-head reveal"><span class="kicker">Усе має свій порядок</span><h2>П’ять кроків виробництва</h2><p>Коротка схема показує, як задум перетворюється на завершену анімаційну історію.</p></div>
+<div class="pipeline-row">
+<div class="phase reveal"><div class="emoji">💡</div><b>Задум</b><p>Ідея, тема, персонажі та сценарій.</p></div>
+<div class="phase reveal"><div class="emoji">✏️</div><b>Підготовка</b><p>Ескізи, розкадрування, дизайн і моделі.</p></div>
+<div class="phase reveal"><div class="emoji">🎬</div><b>Виробництво</b><p>Створення руху та побудова сцен.</p></div>
+<div class="phase reveal"><div class="emoji">🎧</div><b>Постобробка</b><p>Звук, монтаж, ефекти й корекція.</p></div>
+<div class="phase reveal"><div class="emoji">🌟</div><b>Результат</b><p>Перевірка та показ готового мультфільму.</p></div>
+</div></div></section>
+
+<section class="section" id="tools"><div class="inner"><div class="section-head reveal"><span class="kicker">Робоче середовище</span><h2>Інструменти творців</h2><p>Програми й обладнання обирають відповідно до техніки анімації та завдань проєкту.</p></div>
+<div class="tools-grid">
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/modeling.webp') }}" alt="3D-модель"><div><h3>Blender</h3><p>Програма для 3D-моделювання, анімації, матеріалів, освітлення та рендерингу.</p></div></article>
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/illustration.webp') }}" alt="Цифрова ілюстрація"><div><h3>Графічний планшет</h3><p>Допомагає малювати ескізи, персонажів, фони й окремі кадри у цифровому форматі.</p></div></article>
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/rigging.webp') }}" alt="Ригінг персонажа"><div><h3>Rigging</h3><p>Підготовка цифрового персонажа до руху: створення скелета та системи керування.</p></div></article>
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/stopmotion.webp') }}" alt="Постановка для стоп-моушн"><div><h3>Камера та світло</h3><p>Потрібні для покадрової зйомки реальних об’єктів і створення атмосфери сцени.</p></div></article>
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/character.webp') }}" alt="Цифровий персонаж"><div><h3>2D-редактори</h3><p>Використовуються для малювання, роботи з шарами, ключовими кадрами та рухом.</p></div></article>
+<article class="tool reveal"><img src="{{ url_for('static', filename='images/characters.png') }}" alt="Мультяшні персонажі"><div><h3>Монтажні програми</h3><p>Допомагають поєднати сцени, титри, музику, голоси та готові візуальні ефекти.</p></div></article>
+</div></div></section>
+
+<section class="section pipeline" id="technology"><div class="inner"><div class="section-head reveal"><span class="kicker">Трохи технічної магії</span><h2>Що відбувається за кадром?</h2><p>Окрім малювання та руху, цифрова анімація потребує обчислень і технічної обробки.</p></div>
+<div class="tech-grid reveal"><img src="{{ url_for('static', filename='images/character-magic.webp') }}" alt="Стилізований цифровий персонаж у фантастичному середовищі"><div class="tech-copy"><h3>Від моделі до зображення</h3><p>У 3D-анімації комп’ютер має не лише показати модель, а й розрахувати, як вона виглядатиме у сцені: з урахуванням матеріалів, світла, тіней і положення камери.</p><ul><li><b>Моделювання</b> — створення форми об’єкта.</li><li><b>Текстурування</b> — додавання кольору та поверхневих властивостей.</li><li><b>Ригінг</b> — підготовка моделі до руху.</li><li><b>Рендеринг</b> — обчислення фінального зображення кадру.</li></ul></div></div></div></section>
+
+
+<section class="section sound-section" id="sound"><div class="inner"><div class="section-head reveal"><span class="kicker">Те, що ми чуємо</span><h2>Звук і музика в мультфільмах</h2><p>Зображення створює світ мультфільму, а звук допомагає відчути його атмосферу. Голоси, музика й ефекти роблять сцену виразнішою та зрозумілішою.</p></div>
+<div class="sound-grid">
+<article class="sound-card reveal"><div class="sound-icon">🎙️</div><h3>Озвучування персонажів</h3><p>Актори озвучування передають характер героя голосом: інтонацією, темпом мовлення, сміхом і паузами. Завдяки цьому персонаж отримує власну індивідуальність.</p></article>
+<article class="sound-card reveal"><div class="sound-icon">🔔</div><h3>Звукові ефекти</h3><p>Кроки, шелест листя, дзвін, шум вітру або фантастичні звуки створюють відчуття присутності. Частину ефектів записують, а частину формують за допомогою цифрових інструментів.</p></article>
+<article class="sound-card reveal"><div class="sound-icon">🎼</div><h3>Музичний супровід</h3><p>Музика підсилює настрій сцени: робить її веселою, загадковою, напруженою або зворушливою. Композицію добирають відповідно до подій і темпу мультфільму.</p></article>
+<article class="sound-card reveal"><div class="sound-icon">💬</div><h3>Синхронізація руху губ</h3><p>Аніматори узгоджують рухи рота персонажа з вимовленими словами. Такий процес називають ліпсинком — він допомагає зробити мовлення героя природнішим.</p></article>
+</div><div class="sound-note reveal"><b>Порада від Боні та Піка ✨</b><p>Спробуй уявити улюблену сцену без музики й звукових ефектів. Вона може сприйматися зовсім інакше — саме тому звук є важливою частиною анімаційного виробництва.</p></div></div></section>
+
+<section class="section gallery" id="gallery"><div class="inner"><div class="section-head reveal"><span class="kicker">Візуальна добірка</span><h2>Світ, створений уявою</h2><p>Персонажі, казкові локації та сцени показують, наскільки різною може бути цифрова анімація.</p></div>
+<div class="gallery-grid reveal">
+<img src="{{ url_for('static', filename='images/compositing.webp') }}" alt="Робоче місце та процес створення цифрової анімації">
+<img src="{{ url_for('static', filename='images/user-character.webp') }}" alt="Цифровий мультяшний персонаж">
+<img src="{{ url_for('static', filename='images/forest-scene.webp') }}" alt="Анімаційна лісова сцена">
+<img src="{{ url_for('static', filename='images/dreamland.png') }}" alt="Казковий цифровий світ">
+<img src="{{ url_for('static', filename='images/castle.png') }}" alt="Фантастичний замок">
+<img src="{{ url_for('static', filename='images/bunny-world.jpg') }}" alt="Мультяшні герої в казковому саду">
+<img src="{{ url_for('static', filename='images/previous-hero-gallery.webp') }}" alt="Попередній казковий цифровий світ із добірки ANIMAGIC">
+</div></div></section>
+
+<section class="section" id="uses"><div class="inner"><div class="section-head reveal"><span class="kicker">Більше, ніж мультфільми</span><h2>Де використовують анімацію?</h2><p>Цифрова анімація стала частиною багатьох сфер — від розваг до навчання та цифрових продуктів.</p></div>
+<div class="uses-grid">
+<article class="use reveal"><div class="symbol">01 / КІНО</div><h3>Кіно та серіали</h3><p>Створення повнометражних мультфільмів, короткометражок, фантастичних істот і візуальних ефектів.</p></article>
+<article class="use reveal"><div class="symbol">02 / ІГРИ</div><h3>Відеоігри</h3><p>Анімація надає персонажам рух, допомагає передавати емоції та робить ігровий світ переконливішим.</p></article>
+<article class="use reveal"><div class="symbol">03 / МЕДІА</div><h3>Реклама й освіта</h3><p>Анімовані ролики пояснюють складні теми, привертають увагу та роблять навчальні матеріали наочнішими.</p></article>
+</div></div></section>
+
+<section class="section" id="check"><div class="inner"><div class="section-head reveal"><span class="kicker">Перевір себе</span><h2>Мінітест від Боні</h2><p>Переконайся, що запам’ятала головне про створення цифрової анімації.</p></div>
+<div class="quiz reveal"><h3>Що означає рендеринг?</h3><p>Обери правильну відповідь:</p><div class="answers"><button onclick="answer(false)">Створення сценарію</button><button onclick="answer(true)">Обчислення фінального зображення</button><button onclick="answer(false)">Запис голосу персонажа</button></div><div id="quiz-result" aria-live="polite"></div></div></div></section>
+
+
+<section class="section sources" id="sources">
+  <div class="inner">
+    <div class="section-head reveal">
+      <span class="kicker">Використані матеріали</span>
+      <h2>Джерела</h2>
+      <p>Матеріали, використані для підготовки інформації про цифрову анімацію, її етапи та програмні засоби.</p>
+    </div>
+    <div class="sources-box reveal">
+      <ol class="sources-list">
+        <li><a href="https://docs.blender.org/manual/en/latest/animation/" target="_blank" rel="noopener noreferrer">Blender Manual — Animation</a> — документація про інструменти та принципи створення анімації у Blender.</li>
+        <li><a href="https://www.autodesk.com/solutions/3d-animation-software" target="_blank" rel="noopener noreferrer">Autodesk — 3D Animation Software</a> — огляд 3D-анімації та програмних засобів для її створення.</li>
+        <li><a href="https://helpx.adobe.com/animate/user-guide.html" target="_blank" rel="noopener noreferrer">Adobe Animate User Guide</a> — посібник із роботи з 2D-анімацією та анімованою графікою.</li>
+        <li><a href="https://www.khanacademy.org/computing/pixar" target="_blank" rel="noopener noreferrer">Khan Academy — Pixar in a Box</a> — навчальні матеріали про те, як математика, наука й мистецтво застосовуються у створенні анімаційних фільмів.</li>
+      </ol>
+      <p class="sources-note">Дата звернення до електронних ресурсів: 11.12.2026.</p>
+    </div>
+  </div>
+</section>
+
+<footer><b>ANIMAGIC</b><br>Світ цифрових мультфільмів · Навчальний вебпроєкт · 2026</footer>
+<div class="bunny-float" id="bunny" role="button" tabindex="0" aria-label="Порада від Боні"><img src="{{ url_for('static', filename='images/bonnie-and-chick-crop.jpg') }}" alt="Боні та Пік — помічники ANIMAGIC"></div><div class="bunny-tip" id="bunny-tip">Привіт! Я — Боні 🐰, а це мій помічник Пік 🐥. Ми будемо твоїми помічниками! Натискай на картки — і ми відкриємо цікаві підказки. ✨</div>
+<script>
+
+function showMagic(kind){const data={motion:['Як персонаж починає рухатися?','Аніматор задає ключові пози — наприклад, початок і кінець стрибка. Програма допомагає створити проміжні кадри, і рух виглядає плавним.'],face:['Звідки беруться емоції?','Положення очей, брів і рота змінюють відповідно до настрою героя. Навіть невеликий рух обличчя може показати радість, здивування або сум.'],world:['Як створюють цифрові світи?','Спочатку будують простір і розміщують у ньому об’єкти. Потім додають кольори, матеріали, освітлення, тіні та камеру — так з’являється цілісна сцена.']};const item=data[kind];document.getElementById('magic-info').innerHTML='<b>🐰 Боні та 🐥 Пік: '+item[0]+'</b><p>'+item[1]+'</p>';document.getElementById('magic-info').scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));
+function answer(ok){document.getElementById('quiz-result').textContent=ok?'Правильно! Рендеринг перетворює налаштовану сцену на готове зображення кадру. ✨':'Спробуй ще раз! Згадай, на якому етапі комп’ютер обчислює вигляд кадру.';document.getElementById('quiz-result').style.color=ok?'#328b75':'#c56b9b'}
+const bunny=document.getElementById('bunny'),tip=document.getElementById('bunny-tip');function showTip(){tip.classList.toggle('show')}bunny.addEventListener('click',showTip);bunny.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showTip()}});
+</script></body></html>
